@@ -1,8 +1,8 @@
 /* FIELD MODULE — site logic + shop config.
    Цены, ссылки на оплату и Telegram меняются здесь, в CONFIG. */
 const CONFIG = {
-  telegram: "https://t.me/Srentonn",     // поддержка / личка
-  telegramLabel: "@Srentonn",
+  telegram: "https://t.me/FieldModuleBot",     // поддержка / личка
+  telegramLabel: "@FieldModuleBot",
   channel: "https://t.me/fieldmodule",   // публичный канал
   channelLabel: "@fieldmodule",
   currency: "₽",
