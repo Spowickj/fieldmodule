@@ -1,8 +1,10 @@
 /* FIELD MODULE — site logic + shop config.
    Цены, ссылки на оплату и Telegram меняются здесь, в CONFIG. */
 const CONFIG = {
-  telegram: "https://t.me/",            // FILL: ссылка на Telegram (канал/личка)
-  telegramLabel: "@username",           // FILL: ник для карточки контактов
+  telegram: "https://t.me/Srentonn",     // поддержка / личка
+  telegramLabel: "@Srentonn",
+  channel: "https://t.me/fieldmodule",   // публичный канал
+  channelLabel: "@fieldmodule",
   currency: "₽",
   payLinks: {
     // FILL: ссылки на оплату FanPay по id тарифа. Пустая строка = оплата ещё не подключена.
@@ -67,10 +69,10 @@ const CONFIG = {
 
   /* ---------- links / labels ---------- */
   function applyContacts() {
-    $$(".js-tg").forEach((a) => {
-      if (CONFIG.telegram && CONFIG.telegram !== "https://t.me/") a.href = CONFIG.telegram;
-    });
+    $$(".js-tg").forEach((a) => { if (CONFIG.telegram) a.href = CONFIG.telegram; });
     $$(".js-tg-label").forEach((el) => { el.textContent = CONFIG.telegramLabel; });
+    $$(".js-channel").forEach((a) => { if (CONFIG.channel) a.href = CONFIG.channel; });
+    $$(".js-channel-label").forEach((el) => { el.textContent = CONFIG.channelLabel; });
   }
 
   /* ---------- pricing ---------- */
