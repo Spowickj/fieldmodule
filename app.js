@@ -6,7 +6,7 @@ const CONFIG = {
   telegramLabel: "@FieldModuleBot",
   channel: "https://t.me/fieldmodule",
   channelLabel: "@fieldmodule",
-  api: "https://92e978e0b9e522eb-109-122-200-75.serveousercontent.com",
+  api: "https://b3116588bd45c675-109-122-200-75.serveousercontent.com",
   pollMs: 3000,
   store: "fm_orders_v2"
 };
@@ -21,14 +21,17 @@ const CONFIG = {
   // Served by the license server itself -> same-origin API (no hardcoded tunnel URL).
   // GitHub Pages (if ever re-enabled) falls back to CONFIG.api.
   let API_BASE = CONFIG.api || "";
-  const GUIDE_URL = "https://raw.githubusercontent.com/Spowickj/fieldmodule/main/api.txt";
+  const GUIDE_URL = "https://api.github.com/repos/Spowickj/fieldmodule/contents/api.txt";
   const api = () => String((localStorage.getItem("fm_api") || "") || API_BASE || "").replace(/\/+$/, "");
   async function resolveApi() {
     if (!/(^|\.)github\.io$/i.test(location.hostname)) { API_BASE = ""; return; }
     try {
       const r = await fetch(GUIDE_URL + "?t=" + Date.now(), { cache: "no-store" });
       if (r.ok) {
-        const t = (await r.text()).trim();
+        const j = await r.json();
+        let t = "";
+        try { t = atob(String(j.content || "").replace(/\s+/g, "")); } catch (e) {}
+        t = t.trim();
         if (/^https:\/\//.test(t)) { API_BASE = t.replace(/\/+$/, ""); return; }
       }
     } catch (e) {}
