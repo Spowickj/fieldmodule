@@ -6,7 +6,7 @@ const CONFIG = {
   telegramLabel: "@FieldModuleBot",
   channel: "https://t.me/fieldmodule",
   channelLabel: "@fieldmodule",
-  api: "https://4979090a12d4ad6e-109-122-200-75.serveousercontent.com",
+  api: "https://92e978e0b9e522eb-109-122-200-75.serveousercontent.com",
   pollMs: 3000,
   store: "fm_orders_v2"
 };
@@ -18,7 +18,21 @@ const CONFIG = {
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const nf = (n) => Number(n || 0).toLocaleString("ru-RU");
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const api = () => String((localStorage.getItem("fm_api") || "") || CONFIG.api || "").replace(/\/+$/, "");
+  // Served by the license server itself -> same-origin API (no hardcoded tunnel URL).
+  // GitHub Pages (if ever re-enabled) falls back to CONFIG.api.
+  let API_BASE = CONFIG.api || "";
+  const GUIDE_URL = "https://raw.githubusercontent.com/Spowickj/fieldmodule/main/api.txt";
+  const api = () => String((localStorage.getItem("fm_api") || "") || API_BASE || "").replace(/\/+$/, "");
+  async function resolveApi() {
+    if (!/(^|\.)github\.io$/i.test(location.hostname)) { API_BASE = ""; return; }
+    try {
+      const r = await fetch(GUIDE_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (r.ok) {
+        const t = (await r.text()).trim();
+        if (/^https:\/\//.test(t)) { API_BASE = t.replace(/\/+$/, ""); return; }
+      }
+    } catch (e) {}
+  }
 
   let activeGroup = "sp";
   let PRODUCTS = [];
@@ -314,9 +328,10 @@ const CONFIG = {
   }
 
   /* ---------- init ---------- */
-  function init() {
+  async function init() {
     applyContacts();
     setGroup("sp");
+    await resolveApi();
     loadProducts();
     resumeFromStorage();
 
