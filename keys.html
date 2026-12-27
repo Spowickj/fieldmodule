@@ -84,8 +84,8 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </div>
 <footer><div class="wrap"><span>© SP Field Module</span><span>·</span><span>Ключ привязывается к этому ПК при первой активации.</span><span class="sp" style="flex:1"></span><span id="apiState" class="dim"></span></div></footer>
 <script>
-window.SP_API_BASE='https://faster-uncle-pottery-nickname.trycloudflare.com';
-const API=(window.SP_API_BASE||localStorage.getItem('sp_api_base')||'https://faster-uncle-pottery-nickname.trycloudflare.com').replace(/\/+$/,'');
+window.SP_API_BASE='https://a74ade8ab06060.app.lhr.life';
+const API=(window.SP_API_BASE||localStorage.getItem('sp_api_base')||'https://a74ade8ab06060.app.lhr.life').replace(/\/+$/,'');
 async function jget(p){for(let i=0;i<8;i++){try{const r=await fetch(apiUrl(p));if(r.ok)return r.json();if(r.status<500)throw new Error('http '+r.status);}catch(e){if(String(e).includes('http '))throw e;}await new Promise(x=>setTimeout(x,1500));}throw new Error('сервер не отвечает');}
 async function jpost(p,b){for(let i=0;i<5;i++){try{const r=await fetch(apiUrl(p),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});if(r.ok)return r.json();}catch(e){}await new Promise(x=>setTimeout(x,1500));}throw new Error('сервер не отвечает');}
 let PRODUCTS=[], POLL=null;
