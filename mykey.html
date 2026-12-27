@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои ключи — FIELD MODULE</title>
+<link rel="stylesheet" href="style.css?v=20261227d">
+<style>
+.mk-wrap{max-width:560px;margin:80px auto;padding:0 16px}
+.mk-card{background:linear-gradient(180deg,#13182b,#0b0e19);border:1px solid var(--line2);border-radius:20px;padding:26px;box-shadow:0 30px 90px -24px #000}
+.mk-card h1{font-size:22px;margin:0 0 8px}
+.mk-card p{color:var(--muted);font-size:14px;line-height:1.5}
+.mk-input{display:block;width:100%;box-sizing:border-box;margin:14px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#080b15;color:var(--text);font:inherit;outline:none}
+.mk-input:focus{border-color:var(--accent)}
+.mk-btn{display:block;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.mk-res{margin-top:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#0a0e1a;font-size:14px;line-height:1.7;display:none}
+.mk-res.show{display:block}
+.mk-ok{color:var(--green)} .mk-bad{color:var(--red)} .mk-dim{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="mk-wrap">
+  <div class="mk-card">
+    <h1>🔑 Мои ключи</h1>
+    <p>Вставь свой лицензионный ключ — покажу статус, срок действия и привязан ли он к ПК. Сам ключ никуда не сохраняется.</p>
+    <input class="mk-input" id="key" placeholder="SP-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-CCCC" autocomplete="off">
+    <button class="mk-btn" id="check">Проверить ключ</button>
+    <div class="mk-res" id="res"></div>
+    <p style="margin-top:18px"><a href="index.html#pricing" style="color:var(--accent2)">← Купить ключ</a> · <a href="https://t.me/FieldModuleBot" target="_blank" rel="noopener" style="color:var(--accent2)">Поддержка @FieldModuleBot</a></p>
+  </div>
+</div>
+<script>
+const GUIDE="https://api.github.com/repos/Spowickj/fieldmodule/contents/api.txt";
+let API="https://fieldmodule-api.serveousercontent.com";
+async function resolveApi(){try{const r=await fetch(GUIDE+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json();const t=atob(String(j.content||"").replace(/\\s+/g,"")).trim();if(t.startsWith("https://"))API=t.replace(/\\/+$/,"");}}catch(e){}}
+const $=s=>document.querySelector(s);
+$("#check").onclick=async()=>{const k=($("#key").value||"").trim();const out=$("#res");out.classList.add("show");out.innerHTML='<span class="mk-dim">Проверяю…</span>';if(!k){out.innerHTML='<span class="mk-bad">Введи ключ.</span>';return;}try{await resolveApi();const r=await fetch(API+"/api/my/key",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok){out.innerHTML='<span class="mk-bad">Ключ не найден или введён неверно.</span>';return;}const st=j.status;const cls=(st==="active")?"mk-ok":"mk-bad";const exp=j.expires_at?new Date(j.expires_at*1000).toLocaleString("ru-RU"):"бессрочно";out.innerHTML='<div>Статус: <b class="'+cls+'">'+st+'</b></div><div>Действует до: <b>'+exp+'</b></div><div>Привязан к ПК: <b>'+(j.hwid_bound?"да":"нет")+'</b></div><div class="mk-dim" style="margin-top:8px">ID: '+j.key_id+' · Нужен сброс HWID или продление? Напиши в <a class="mk-dim" href="https://t.me/FieldModuleBot" target="_blank" rel="noopener">@FieldModuleBot</a>.</div>';}catch(e){out.innerHTML='<span class="mk-bad">Сервер недоступен, попробуй позже.</span>';}};
+$("#key").addEventListener("keydown",e=>{if(e.key==="Enter")$("#check").click();});
+</script>
+</body>
+</html>
