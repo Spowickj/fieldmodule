@@ -1,8 +1,1 @@
-{
-  "version": "5.1 1.0.9",
-  "version_code": 501,
-  "changelog": "SP Field Module 5.1: вход по ключу, обязательная онлайн-проверка лицензии, автообновление через GitHub, исправления стабильности.",
-  "pck_url": "https://fieldmodule-api.serveousercontent.com/dl/Standard_Procedures.pck",
-  "pck_md5": "770f5970766d3ba997ecf090452bd4b1",
-  "pck_size": 321380860
-}
+{"changelog":"SP Field Module 5.2: auto-update via dynamic manifest, key gate, stability fixes","pck_md5":"d1cd7914ea7d1923e29dcc13c5b670bd","pck_size":321380839,"pck_url":"https://fieldmodule-api.serveousercontent.com/dl/Standard_Procedures.pck","version":"5.2 1.0.9","version_code":502}
