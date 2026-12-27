@@ -196,9 +196,18 @@ const CONFIG = {
     showOrder(Object.assign({}, j, { title: p.title }));
   }
 
-  /* step 3: show order (payment link if present) + poll */
+  /* step 3: FunPay -> straight redirect to the matching lot; card/manual -> modal + poll */
   function showOrder(o) {
     const isFunpay = o.gateway === "funpay";
+    if (isFunpay && o.pay_url) {
+      const url = o.pay_url;
+      openModal(o.title + " · " + nf(o.amount) + " " + (o.currency || "RUB"),
+        '<div class="pay-note">Переходим на FunPay — лот «' + esc(o.title) + '»…</div>' +
+        '<a class="btn btn-primary pay-go" href="' + esc(url) + '" rel="noopener">Открыть FunPay вручную</a>' +
+        '<div class="pay-status">Ключ придёт в чат заказа FunPay сразу после оплаты.</div>');
+      location.href = url;
+      return;
+    }
     const payLabel = isFunpay ? "Оплатить на FunPay" : "Перейти к оплате";
     const payBtn = o.pay_url ? '<a class="btn btn-primary pay-go" href="' + esc(o.pay_url) + '" target="_blank" rel="noopener">' + payLabel + '</a>' : "";
     let hint;
