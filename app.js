@@ -6,7 +6,7 @@ const CONFIG = {
   telegramLabel: "@FieldModuleBot",
   channel: "https://t.me/fieldmodule",
   channelLabel: "@fieldmodule",
-  api: "https://a02a5de8f38de8ba-109-122-200-75.serveousercontent.com",
+  api: "https://4979090a12d4ad6e-109-122-200-75.serveousercontent.com",
   pollMs: 3000,
   store: "fm_orders_v2"
 };
